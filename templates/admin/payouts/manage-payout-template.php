@@ -101,6 +101,16 @@ if ( ! class_exists( 'DDWCAF_Manage_Payout_Template' ) ) {
 
                 <hr class="wp-header-end" />
 
+                <?php
+                // Defined before the form that renders it, so the status dropdown is never empty.
+                $payout_status_options = [
+                    ''          => esc_html__( 'Select an action', 'affiliates-for-woocommerce' ),
+                    'pending'   => esc_html__( 'Change Status to Pending', 'affiliates-for-woocommerce' ),
+                    'cancelled' => esc_html__( 'Change Status to Cancelled', 'affiliates-for-woocommerce' ),
+                    'completed' => esc_html__( 'Change Status to Completed', 'affiliates-for-woocommerce' ),
+                ];
+                ?>
+
                 <form method="POST">
                     <?php wp_nonce_field( 'ddwcaf_save_payout_info_nonce_action', 'ddwcaf_save_payout_info_nonce' ); ?>
                     <div class="ddwcaf-management-card">
@@ -258,15 +268,6 @@ if ( ! class_exists( 'DDWCAF_Manage_Payout_Template' ) ) {
                     );
                     ?>
                 </div>
-
-                <?php
-                $payout_status_options = [
-                    ''          => esc_html__( 'Select an action', 'affiliates-for-woocommerce' ),
-                    'pending'   => esc_html__( 'Change Status to Pending', 'affiliates-for-woocommerce' ),
-                    'cancelled' => esc_html__( 'Change Status to Cancelled', 'affiliates-for-woocommerce' ),
-                    'completed' => esc_html__( 'Change Status to Completed', 'affiliates-for-woocommerce' ),
-                ];
-                ?>
 
                 <!-- Commissions Table -->
                 <?php if ( ! empty( $commissions ) ) : ?>

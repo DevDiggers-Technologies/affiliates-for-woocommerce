@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Affiliates for WooCommerce 2.5.0\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/affiliates-for-woocommerce\n"
-"POT-Creation-Date: 2026-11-24 18:07:00+00:00\n"
+"POT-Creation-Date: 2026-12-14 12:46:00+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -25,7 +25,7 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: functions.php:84
+#: functions.php:85
 #. translators: %s for a opening tag and %s for a closing tag
 msgid ""
 "Affiliates for WooCommerce is activated but not effective. It requires "
@@ -36,40 +36,40 @@ msgstr ""
 msgid "Affiliates for WooCommerce"
 msgstr ""
 
-#: functions.php:115 helper/affiliate/affiliate-helper.php:566
-#: includes/admin-dashboard.php:100
+#: functions.php:116 helper/affiliate/affiliate-helper.php:566
+#: includes/admin-dashboard.php:106
 msgid "Dashboard"
 msgstr ""
 
-#: functions.php:117
+#: functions.php:118
 msgid "Setup Wizard"
 msgstr ""
 
-#: functions.php:119 includes/admin-dashboard.php:155
+#: functions.php:120 includes/admin-dashboard.php:161
 msgid "Configuration"
 msgstr ""
 
-#: functions.php:121
+#: functions.php:122
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: functions.php:138
+#: functions.php:139
 msgid "Support"
 msgstr ""
 
-#: functions.php:139
+#: functions.php:140
 msgid "Documentation"
 msgstr ""
 
-#: functions.php:140 includes/admin-dashboard.php:998
+#: functions.php:141 includes/admin-dashboard.php:1117
 msgid "Review"
 msgstr ""
 
-#: functions.php:208
+#: functions.php:209
 msgid "No matching results"
 msgstr ""
 
-#: functions.php:209
+#: functions.php:210
 msgid ""
 "Nothing matches this search or these filters. Try a wider date range or "
 "clear the filters."
@@ -146,26 +146,27 @@ msgid "Terms and Conditions"
 msgstr ""
 
 #: helper/affiliate/affiliate-helper.php:570 includes/admin/setup-wizard.php:75
-#: includes/admin-dashboard.php:110 includes/admin-dashboard.php:186
-#: includes/admin-dashboard.php:477
+#: includes/admin-dashboard.php:116 includes/admin-dashboard.php:192
+#: includes/admin-dashboard.php:349 includes/admin-dashboard.php:596
 #: templates/admin/dashboard/dashboard-template.php:159
 msgid "Commissions"
 msgstr ""
 
-#: helper/affiliate/affiliate-helper.php:574 includes/admin-dashboard.php:115
-#: includes/admin-dashboard.php:195 includes/admin-dashboard.php:536
+#: helper/affiliate/affiliate-helper.php:574 includes/admin-dashboard.php:121
+#: includes/admin-dashboard.php:201 includes/admin-dashboard.php:369
+#: includes/admin-dashboard.php:655
 msgid "Payouts"
 msgstr ""
 
-#: helper/affiliate/affiliate-helper.php:578 includes/admin-dashboard.php:125
-#: includes/admin-dashboard.php:609
+#: helper/affiliate/affiliate-helper.php:578 includes/admin-dashboard.php:131
+#: includes/admin-dashboard.php:728
 #: templates/admin/affiliates/manage-affiliate-template.php:117
 #: templates/admin/dashboard/dashboard-template.php:253
 msgid "Visits"
 msgstr ""
 
-#: helper/affiliate/affiliate-helper.php:582 includes/admin-dashboard.php:120
-#: includes/admin-dashboard.php:577
+#: helper/affiliate/affiliate-helper.php:582 includes/admin-dashboard.php:126
+#: includes/admin-dashboard.php:696
 msgid "Top Products"
 msgstr ""
 
@@ -224,8 +225,8 @@ msgstr ""
 
 #: helper/affiliate/affiliate-helper.php:802
 #: helper/commission/commission-helper.php:493
-#: helper/payout/payout-helper.php:407 includes/admin-dashboard.php:468
-#: includes/admin-dashboard.php:530
+#: helper/payout/payout-helper.php:407 includes/admin-dashboard.php:587
+#: includes/admin-dashboard.php:649
 #: templates/admin/affiliates/affiliates-list-template.php:472
 #: templates/admin/configuration/general-configuration-template.php:31
 #: templates/front/affiliate-dashboard/commissions-section.php:42
@@ -263,30 +264,30 @@ msgstr ""
 msgid "Direct / Unknown"
 msgstr ""
 
-#: helper/commission/commission-helper.php:494 includes/admin-dashboard.php:469
+#: helper/commission/commission-helper.php:494 includes/admin-dashboard.php:588
 #: templates/front/affiliate-dashboard/commissions-section.php:43
 msgid "Pending Payment"
 msgstr ""
 
-#: helper/commission/commission-helper.php:495 includes/admin-dashboard.php:470
+#: helper/commission/commission-helper.php:495 includes/admin-dashboard.php:589
 #: templates/front/affiliate-dashboard/commissions-section.php:44
 msgid "Paid"
 msgstr ""
 
-#: helper/commission/commission-helper.php:496 includes/admin-dashboard.php:471
+#: helper/commission/commission-helper.php:496 includes/admin-dashboard.php:590
 #: templates/front/affiliate-dashboard/commissions-section.php:45
 msgid "Not Confirmed"
 msgstr ""
 
 #: helper/commission/commission-helper.php:497
-#: helper/payout/payout-helper.php:409 includes/admin-dashboard.php:472
-#: includes/admin-dashboard.php:532
+#: helper/payout/payout-helper.php:409 includes/admin-dashboard.php:591
+#: includes/admin-dashboard.php:651
 #: templates/front/affiliate-dashboard/commissions-section.php:46
 #: templates/front/affiliate-dashboard/payouts-section.php:44
 msgid "Cancelled"
 msgstr ""
 
-#: helper/commission/commission-helper.php:498 includes/admin-dashboard.php:473
+#: helper/commission/commission-helper.php:498 includes/admin-dashboard.php:592
 #: templates/front/affiliate-dashboard/commissions-section.php:47
 msgid "Refunded"
 msgstr ""
@@ -299,7 +300,7 @@ msgstr ""
 msgid "No products yet."
 msgstr ""
 
-#: helper/payout/payout-helper.php:408 includes/admin-dashboard.php:531
+#: helper/payout/payout-helper.php:408 includes/admin-dashboard.php:650
 #: templates/front/affiliate-dashboard/payouts-section.php:43
 msgid "Completed"
 msgstr ""
@@ -349,8 +350,8 @@ msgid ""
 msgstr ""
 
 #: includes/admin/setup-wizard.php:44 includes/admin-dashboard.php:89
-#: includes/admin-dashboard.php:93 includes/admin-dashboard.php:105
-#: includes/admin-dashboard.php:429
+#: includes/admin-dashboard.php:93 includes/admin-dashboard.php:111
+#: includes/admin-dashboard.php:328 includes/admin-dashboard.php:548
 #: includes/integrations/mcp-integration.php:80
 #: includes/integrations/mcp-integration.php:103
 msgid "Affiliates"
@@ -483,448 +484,474 @@ msgid ""
 "overridden by specific rules or per-affiliate settings."
 msgstr ""
 
-#: includes/admin-dashboard.php:130
+#: includes/admin-dashboard.php:98
+msgid "Search affiliates, commissions, payouts and settings"
+msgstr ""
+
+#: includes/admin-dashboard.php:136
 msgid "Fraud"
 msgstr ""
 
-#: includes/admin-dashboard.php:135
+#: includes/admin-dashboard.php:141
 msgid "Reports"
 msgstr ""
 
-#: includes/admin-dashboard.php:140
+#: includes/admin-dashboard.php:146
 msgid "Rules"
 msgstr ""
 
-#: includes/admin-dashboard.php:145
+#: includes/admin-dashboard.php:151
 msgid "Registration Fields"
 msgstr ""
 
-#: includes/admin-dashboard.php:150
+#: includes/admin-dashboard.php:156
 msgid "Creatives"
 msgstr ""
 
-#: includes/admin-dashboard.php:159
+#: includes/admin-dashboard.php:165
 msgid "General"
 msgstr ""
 
-#: includes/admin-dashboard.php:168
+#: includes/admin-dashboard.php:174
 msgid "Referrals"
 msgstr ""
 
-#: includes/admin-dashboard.php:177
+#: includes/admin-dashboard.php:183
 msgid "Fraud Prevention"
 msgstr ""
 
-#: includes/admin-dashboard.php:204
+#: includes/admin-dashboard.php:210
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/admin-dashboard.php:213
+#: includes/admin-dashboard.php:219
 msgid "Social Promotion"
 msgstr ""
 
-#: includes/admin-dashboard.php:222
+#: includes/admin-dashboard.php:228
 msgid "Emails"
 msgstr ""
 
-#: includes/admin-dashboard.php:231
+#: includes/admin-dashboard.php:237
 msgid "Endpoints"
 msgstr ""
 
-#: includes/admin-dashboard.php:240
+#: includes/admin-dashboard.php:246
 msgid "Layout"
 msgstr ""
 
 #: includes/admin-dashboard.php:275
+msgid "Add an affiliate"
+msgstr ""
+
+#: includes/admin-dashboard.php:277
+msgid "Actions"
+msgstr ""
+
+#: includes/admin-dashboard.php:278
+msgid "new create add partner referrer user"
+msgstr ""
+
+#: includes/admin-dashboard.php:342
+#. translators: 1: commission ID, 2: order number
+msgid "Commission #%1$s, order #%2$s"
+msgstr ""
+
+#: includes/admin-dashboard.php:362
+#. translators: %s: payout ID
+msgid "Payout #%s"
+msgstr ""
+
+#: includes/admin-dashboard.php:394
 msgid "Affiliates Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:280
+#: includes/admin-dashboard.php:399
 msgid "Commissions Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:285
+#: includes/admin-dashboard.php:404
 msgid "Payouts Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:290
+#: includes/admin-dashboard.php:409
 msgid "Top Products Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:295
+#: includes/admin-dashboard.php:414
 msgid "Visits Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:300
+#: includes/admin-dashboard.php:419
 msgid "Registration Fields Per Page"
 msgstr ""
 
-#: includes/admin-dashboard.php:329
+#: includes/admin-dashboard.php:448
 msgid "Affiliate Reports in One Place"
 msgstr ""
 
-#: includes/admin-dashboard.php:330
+#: includes/admin-dashboard.php:449
 msgid ""
 "The Dashboard shows your program at a glance. Upgrade to Pro for one "
 "Reports page with every affiliate figure, compared with an earlier period "
 "and exportable to CSV."
 msgstr ""
 
-#: includes/admin-dashboard.php:332
+#: includes/admin-dashboard.php:451
 msgid ""
 "Referral sales, commission, orders, visits and conversion rate against the "
 "previous period or last year"
 msgstr ""
 
-#: includes/admin-dashboard.php:333
+#: includes/admin-dashboard.php:452
 msgid "Top affiliates, products, traffic sources and landing pages"
 msgstr ""
 
-#: includes/admin-dashboard.php:334
+#: includes/admin-dashboard.php:453
 msgid "Commission by status and paid out by payout method"
 msgstr ""
 
-#: includes/admin-dashboard.php:335
+#: includes/admin-dashboard.php:454
 msgid "Busiest weekday and hour for referral visits"
 msgstr ""
 
-#: includes/admin-dashboard.php:336
+#: includes/admin-dashboard.php:455
 msgid "Unpaid and flagged commission that needs your attention"
 msgstr ""
 
-#: includes/admin-dashboard.php:337
+#: includes/admin-dashboard.php:456
 msgid "Filter by date range and affiliate, with CSV exports"
 msgstr ""
 
-#: includes/admin-dashboard.php:353
+#: includes/admin-dashboard.php:472
 msgid "See Every Referral the Fraud Checks Caught"
 msgstr ""
 
-#: includes/admin-dashboard.php:354
+#: includes/admin-dashboard.php:473
 msgid ""
 "Upgrade to Pro for a Fraud report that shows which affiliates trip the self "
 "referral checks most and which orders were refused, so you can act before a "
 "payout goes out."
 msgstr ""
 
-#: includes/admin-dashboard.php:356
+#: includes/admin-dashboard.php:475
 msgid "Flagged, rejected and refused referrals counted per affiliate"
 msgstr ""
 
-#: includes/admin-dashboard.php:357
+#: includes/admin-dashboard.php:476
 msgid "The latest refused orders with the reason for each"
 msgstr ""
 
-#: includes/admin-dashboard.php:358
+#: includes/admin-dashboard.php:477
 msgid "One click to review the flagged commissions"
 msgstr ""
 
-#: includes/admin-dashboard.php:424
+#: includes/admin-dashboard.php:543
 msgid "Affiliate saved successfully."
 msgstr ""
 
-#: includes/admin-dashboard.php:437 includes/admin-dashboard.php:693
+#: includes/admin-dashboard.php:556 includes/admin-dashboard.php:812
 msgid "Add New"
 msgstr ""
 
-#: includes/admin-dashboard.php:449 includes/admin-dashboard.php:721
+#: includes/admin-dashboard.php:568 includes/admin-dashboard.php:840
 msgid "Search"
 msgstr ""
 
-#: includes/admin-dashboard.php:467 includes/admin-dashboard.php:529
-#: includes/admin-dashboard.php:603
+#: includes/admin-dashboard.php:586 includes/admin-dashboard.php:648
+#: includes/admin-dashboard.php:722
 #: templates/front/affiliate-dashboard/commissions-section.php:41
 #: templates/front/affiliate-dashboard/payouts-section.php:41
 #: templates/front/affiliate-dashboard/visits-section.php:42
 msgid "All"
 msgstr ""
 
-#: includes/admin-dashboard.php:491 includes/admin-dashboard.php:561
-#: includes/admin-dashboard.php:623
+#: includes/admin-dashboard.php:610 includes/admin-dashboard.php:680
+#: includes/admin-dashboard.php:742
 msgid "Search by ID"
 msgstr ""
 
-#: includes/admin-dashboard.php:511
+#: includes/admin-dashboard.php:630
 msgid "Advanced Payout Wizard"
 msgstr ""
 
-#: includes/admin-dashboard.php:512
+#: includes/admin-dashboard.php:631
 msgid ""
 "Streamline your payout process with a powerful, step-by-step wizard "
 "designed for efficiency and accuracy."
 msgstr ""
 
-#: includes/admin-dashboard.php:514
+#: includes/admin-dashboard.php:633
 msgid "Fast and Efficient Bulk Payout Creation"
 msgstr ""
 
-#: includes/admin-dashboard.php:515
+#: includes/admin-dashboard.php:634
 msgid "Filter Commissions by Custom Date Ranges"
 msgstr ""
 
-#: includes/admin-dashboard.php:516
+#: includes/admin-dashboard.php:635
 msgid "Support for Multiple Payment References"
 msgstr ""
 
-#: includes/admin-dashboard.php:517
+#: includes/admin-dashboard.php:636
 msgid "Real-time Payout Processing with Progress Bar"
 msgstr ""
 
-#: includes/admin-dashboard.php:518
+#: includes/admin-dashboard.php:637
 msgid "Automated Affiliate Selection for Pending Commissions"
 msgstr ""
 
-#: includes/admin-dashboard.php:519
+#: includes/admin-dashboard.php:638
 msgid "Detailed Payout Success and Error Reports"
 msgstr ""
 
-#: includes/admin-dashboard.php:545
+#: includes/admin-dashboard.php:664
 msgid "Create"
 msgstr ""
 
-#: includes/admin-dashboard.php:604
+#: includes/admin-dashboard.php:723
 #: templates/front/affiliate-dashboard/visits-section.php:43
 msgid "Converted"
 msgstr ""
 
-#: includes/admin-dashboard.php:605
+#: includes/admin-dashboard.php:724
 #: templates/front/affiliate-dashboard/visits-section.php:44
 msgid "Not Converted"
 msgstr ""
 
-#: includes/admin-dashboard.php:639
+#: includes/admin-dashboard.php:758
 msgid "Smart Commission Rules"
 msgstr ""
 
-#: includes/admin-dashboard.php:640
+#: includes/admin-dashboard.php:759
 msgid ""
 "Automate your commission structures with advanced rules based on products, "
 "categories, or user roles."
 msgstr ""
 
-#: includes/admin-dashboard.php:642
+#: includes/admin-dashboard.php:761
 msgid "Product-Specific Commission Rates"
 msgstr ""
 
-#: includes/admin-dashboard.php:643
+#: includes/admin-dashboard.php:762
 msgid "Category-Based Commission Logic"
 msgstr ""
 
-#: includes/admin-dashboard.php:644
+#: includes/admin-dashboard.php:763
 msgid "User Role Based Commission Overrides"
 msgstr ""
 
-#: includes/admin-dashboard.php:645
+#: includes/admin-dashboard.php:764
 msgid "Tiered & Multi-Level Commission Support"
 msgstr ""
 
-#: includes/admin-dashboard.php:662
+#: includes/admin-dashboard.php:781
 msgid "Custom Registration Fields"
 msgstr ""
 
-#: includes/admin-dashboard.php:663
+#: includes/admin-dashboard.php:782
 msgid ""
 "Gather specific data from your affiliates with a fully customizable "
 "registration form."
 msgstr ""
 
-#: includes/admin-dashboard.php:665
+#: includes/admin-dashboard.php:784
 msgid "Multiple Field Types (Text, Select, Checkbox, etc.)"
 msgstr ""
 
-#: includes/admin-dashboard.php:666
+#: includes/admin-dashboard.php:785
 msgid "Mandatory & Optional Field Controls"
 msgstr ""
 
-#: includes/admin-dashboard.php:667
+#: includes/admin-dashboard.php:786
 msgid "User Meta Integration"
 msgstr ""
 
-#: includes/admin-dashboard.php:668
+#: includes/admin-dashboard.php:787
 msgid "Custom Labeling and Tooltips"
 msgstr ""
 
-#: includes/admin-dashboard.php:675
+#: includes/admin-dashboard.php:794
 msgid "Field saved successfully."
 msgstr ""
 
-#: includes/admin-dashboard.php:679
+#: includes/admin-dashboard.php:798
 msgid "Registration fields are reset to default now."
 msgstr ""
 
-#: includes/admin-dashboard.php:685
+#: includes/admin-dashboard.php:804
 msgid "Affiliates Registration Fields"
 msgstr ""
 
-#: includes/admin-dashboard.php:699
+#: includes/admin-dashboard.php:818
 msgid "Restore Defaults"
 msgstr ""
 
-#: includes/admin-dashboard.php:708
+#: includes/admin-dashboard.php:827
 msgid "How to Show the Form?"
 msgstr ""
 
-#: includes/admin-dashboard.php:709
+#: includes/admin-dashboard.php:828
 msgid ""
 "To show this form anywhere on the front end, use this shortcode %s. Also, "
 "registration form will get displayed on the affiliate dashboard page as "
 "well."
 msgstr ""
 
-#: includes/admin-dashboard.php:736
+#: includes/admin-dashboard.php:855
 msgid "Marketing Assets for Affiliates"
 msgstr ""
 
-#: includes/admin-dashboard.php:737
+#: includes/admin-dashboard.php:856
 msgid ""
 "Provide your affiliates with professional banners and text links to improve "
 "their marketing efforts."
 msgstr ""
 
-#: includes/admin-dashboard.php:739
+#: includes/admin-dashboard.php:858
 msgid "Visual Banner Ads Management"
 msgstr ""
 
-#: includes/admin-dashboard.php:740
+#: includes/admin-dashboard.php:859
 msgid "Custom Text Link Distribution"
 msgstr ""
 
-#: includes/admin-dashboard.php:741
+#: includes/admin-dashboard.php:860
 msgid "Easy Copy-to-Clipboard Links"
 msgstr ""
 
-#: includes/admin-dashboard.php:742
+#: includes/admin-dashboard.php:861
 msgid "Organized Asset Categories"
 msgstr ""
 
-#: includes/admin-dashboard.php:776
+#: includes/admin-dashboard.php:895
 msgid "Stop Paying Commission on Self Referrals"
 msgstr ""
 
-#: includes/admin-dashboard.php:777
+#: includes/admin-dashboard.php:896
 msgid ""
 "Self referral is the most common way an affiliate program leaks money. Pro "
 "checks every referral before a commission is created and holds the doubtful "
 "ones for your review."
 msgstr ""
 
-#: includes/admin-dashboard.php:779
+#: includes/admin-dashboard.php:898
 msgid "Matching email, IP address, browser and billing details"
 msgstr ""
 
-#: includes/admin-dashboard.php:780
+#: includes/admin-dashboard.php:899
 msgid ""
 "Flag for review or refuse outright, and refuse when the affiliate used "
 "their own coupon"
 msgstr ""
 
-#: includes/admin-dashboard.php:781
+#: includes/admin-dashboard.php:900
 msgid "New customers only, no commission on free orders and a minimum order total"
 msgstr ""
 
-#: includes/admin-dashboard.php:782
+#: includes/admin-dashboard.php:901
 msgid "Refund and chargeback clawback against the next payout"
 msgstr ""
 
-#: includes/admin-dashboard.php:783
+#: includes/admin-dashboard.php:902
 msgid "Blocked emails, domains and IP addresses"
 msgstr ""
 
-#: includes/admin-dashboard.php:784
+#: includes/admin-dashboard.php:903
 msgid "Admin email when a commission is flagged"
 msgstr ""
 
-#: includes/admin-dashboard.php:800
+#: includes/admin-dashboard.php:919
 msgid "Social Media Sharing"
 msgstr ""
 
-#: includes/admin-dashboard.php:801
+#: includes/admin-dashboard.php:920
 msgid ""
 "Enable affiliates to share their referral links across major social "
 "networks with a single click."
 msgstr ""
 
-#: includes/admin-dashboard.php:803
+#: includes/admin-dashboard.php:922
 msgid "Facebook, Twitter/X, WhatsApp and Various Social Networks Support"
 msgstr ""
 
-#: includes/admin-dashboard.php:804
+#: includes/admin-dashboard.php:923
 msgid "Custom Share Titles and Content"
 msgstr ""
 
-#: includes/admin-dashboard.php:805
+#: includes/admin-dashboard.php:924
 msgid "Social Media Preview Optimization"
 msgstr ""
 
-#: includes/admin-dashboard.php:806
+#: includes/admin-dashboard.php:925
 msgid "Pinterest Image Integration"
 msgstr ""
 
-#: includes/admin-dashboard.php:849
+#: includes/admin-dashboard.php:968
 msgid "Affiliate Email Notifications"
 msgstr ""
 
-#: includes/admin-dashboard.php:850
+#: includes/admin-dashboard.php:969
 msgid ""
 "Keep your affiliates informed with automated emails for registration, "
 "approvals, and commission updates."
 msgstr ""
 
-#: includes/admin-dashboard.php:852
+#: includes/admin-dashboard.php:971
 msgid "Fully Customizable Email Templates"
 msgstr ""
 
-#: includes/admin-dashboard.php:853
+#: includes/admin-dashboard.php:972
 msgid "Support for Multiple Event Triggers"
 msgstr ""
 
-#: includes/admin-dashboard.php:854
+#: includes/admin-dashboard.php:973
 msgid "Dynamic Placeholders for Personalization"
 msgstr ""
 
-#: includes/admin-dashboard.php:855
+#: includes/admin-dashboard.php:974
 msgid "Admin and Affiliate Specific Notifications"
 msgstr ""
 
-#: includes/admin-dashboard.php:871
+#: includes/admin-dashboard.php:990
 msgid "Customizable Affiliate Dashboard Endpoints"
 msgstr ""
 
-#: includes/admin-dashboard.php:872
+#: includes/admin-dashboard.php:991
 msgid ""
 "Customize your affiliate dashboard structure by defining unique URL "
 "endpoints for each section."
 msgstr ""
 
-#: includes/admin-dashboard.php:874
+#: includes/admin-dashboard.php:993
 msgid "Custom Slug Names for All Dashboard Tabs"
 msgstr ""
 
-#: includes/admin-dashboard.php:875
+#: includes/admin-dashboard.php:994
 msgid "Enable/Disable Specific Dashboard Sections"
 msgstr ""
 
-#: includes/admin-dashboard.php:876
+#: includes/admin-dashboard.php:995
 msgid "Unique Page Title Customization"
 msgstr ""
 
-#: includes/admin-dashboard.php:877
+#: includes/admin-dashboard.php:996
 msgid "Seamless Integration with WooCommerce Endpoints"
 msgstr ""
 
-#: includes/admin-dashboard.php:878
+#: includes/admin-dashboard.php:997
 msgid "SEO-Friendly Affiliate Link Structure"
 msgstr ""
 
-#: includes/admin-dashboard.php:941 includes/admin-dashboard.php:962
+#: includes/admin-dashboard.php:1060 includes/admin-dashboard.php:1081
 msgid "You need to select affiliates first!!"
 msgstr ""
 
-#: includes/admin-dashboard.php:942 includes/admin-dashboard.php:963
+#: includes/admin-dashboard.php:1061 includes/admin-dashboard.php:1082
 msgid "Are you sure you want to remove this row?"
 msgstr ""
 
-#: includes/admin-dashboard.php:998
+#: includes/admin-dashboard.php:1117
 #. translators: %s for a tag
 msgid ""
 "If you really like our plugin, please leave us a %s rating, we'll really "
@@ -1402,7 +1429,7 @@ msgstr ""
 #: templates/admin/affiliates/affiliates-list-template.php:380
 #: templates/admin/configuration/commissions-configuration-template.php:183
 #: templates/admin/configuration/payouts-configuration-template.php:217
-#: templates/admin/payouts/manage-payout-template.php:168
+#: templates/admin/payouts/manage-payout-template.php:178
 #: templates/admin/payouts/payouts-list-template.php:337
 #: templates/admin/registration/affiliate-registration-fields-template.php:263
 #: templates/front/affiliate-dashboard/commissions-section.php:87
@@ -1553,44 +1580,44 @@ msgid "Joined: %s"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:218
-#: templates/admin/payouts/manage-payout-template.php:207
+#: templates/admin/payouts/manage-payout-template.php:217
 msgid "Copy URL"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:229
 #: templates/admin/dashboard/dashboard-template.php:149
-#: templates/admin/payouts/manage-payout-template.php:219
+#: templates/admin/payouts/manage-payout-template.php:229
 #: templates/admin/top-products/top-products-list-template.php:163
 #: templates/front/affiliate-dashboard/dashboard-section.php:39
 msgid "Total Earnings"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:236
-#: templates/admin/payouts/manage-payout-template.php:226
+#: templates/admin/payouts/manage-payout-template.php:236
 #: templates/front/affiliate-dashboard/dashboard-section.php:44
 msgid "Paid Amount"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:243
-#: templates/admin/payouts/manage-payout-template.php:233
+#: templates/admin/payouts/manage-payout-template.php:243
 #: templates/front/affiliate-dashboard/dashboard-section.php:49
 msgid "Unpaid Amount"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:250
-#: templates/admin/payouts/manage-payout-template.php:240
+#: templates/admin/payouts/manage-payout-template.php:250
 #: templates/front/affiliate-dashboard/dashboard-section.php:54
 msgid "Visitors"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:257
-#: templates/admin/payouts/manage-payout-template.php:247
+#: templates/admin/payouts/manage-payout-template.php:257
 #: templates/front/affiliate-dashboard/dashboard-section.php:59
 msgid "Customers"
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:264
-#: templates/admin/payouts/manage-payout-template.php:254
+#: templates/admin/payouts/manage-payout-template.php:264
 #: templates/front/affiliate-dashboard/dashboard-section.php:64
 msgid "Conversion"
 msgstr ""
@@ -1700,7 +1727,7 @@ msgid "Select the withdrawal method which will be used for payouts."
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:388
-#: templates/admin/payouts/manage-payout-template.php:447
+#: templates/admin/payouts/manage-payout-template.php:448
 #: templates/front/affiliate-dashboard/settings-section.php:57
 msgid "Account Name"
 msgstr ""
@@ -1715,7 +1742,7 @@ msgid "Enter the name of the bank account holder."
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:397
-#: templates/admin/payouts/manage-payout-template.php:453
+#: templates/admin/payouts/manage-payout-template.php:454
 #: templates/front/affiliate-dashboard/settings-section.php:66
 msgid "IBAN"
 msgstr ""
@@ -1730,7 +1757,7 @@ msgid "Enter the International Bank Account Number (IBAN)."
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:406
-#: templates/admin/payouts/manage-payout-template.php:459
+#: templates/admin/payouts/manage-payout-template.php:460
 #: templates/front/affiliate-dashboard/settings-section.php:75
 msgid "Swift Code"
 msgstr ""
@@ -1779,7 +1806,7 @@ msgid ""
 msgstr ""
 
 #: templates/admin/affiliates/manage-affiliate-template.php:452
-#: templates/admin/payouts/manage-payout-template.php:178
+#: templates/admin/payouts/manage-payout-template.php:188
 #: templates/front/affiliate-dashboard/settings-section.php:107
 msgid "Save Changes"
 msgstr ""
@@ -1793,23 +1820,23 @@ msgid "Commissions List"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:195
-#: templates/admin/payouts/manage-payout-template.php:327
+#: templates/admin/payouts/manage-payout-template.php:328
 msgid "Last Updated %s"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:197
-#: templates/admin/payouts/manage-payout-template.php:329
+#: templates/admin/payouts/manage-payout-template.php:330
 #: templates/admin/payouts/payouts-list-template.php:217
 msgid "Created %s"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:218
-#: templates/admin/payouts/manage-payout-template.php:358
+#: templates/admin/payouts/manage-payout-template.php:359
 msgid "Order:"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:220
-#: templates/admin/payouts/manage-payout-template.php:360
+#: templates/admin/payouts/manage-payout-template.php:361
 msgid "Refund:"
 msgstr ""
 
@@ -1848,7 +1875,7 @@ msgid ""
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:345
-#: templates/admin/payouts/manage-payout-template.php:287
+#: templates/admin/payouts/manage-payout-template.php:288
 #: templates/admin/payouts/payouts-list-template.php:333
 #: templates/admin/visits/visits-list-template.php:278
 #: templates/front/affiliate-dashboard/commissions-section.php:81
@@ -1858,13 +1885,13 @@ msgid "ID"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:347
-#: templates/admin/payouts/manage-payout-template.php:288
+#: templates/admin/payouts/manage-payout-template.php:289
 #: templates/admin/visits/visits-list-template.php:280
 msgid "Order"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:348
-#: templates/admin/payouts/manage-payout-template.php:289
+#: templates/admin/payouts/manage-payout-template.php:290
 #: templates/admin/top-products/top-products-list-template.php:161
 #: templates/front/affiliate-dashboard/commissions-section.php:82
 #: templates/front/affiliate-dashboard/top-products-section.php:47
@@ -1872,18 +1899,18 @@ msgid "Product"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:349
-#: templates/admin/payouts/manage-payout-template.php:290
+#: templates/admin/payouts/manage-payout-template.php:291
 #: templates/front/affiliate-dashboard/commissions-section.php:85
 msgid "Commission"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:350
-#: templates/admin/payouts/manage-payout-template.php:291
+#: templates/admin/payouts/manage-payout-template.php:292
 msgid "Status & Date"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:401
-#: templates/admin/payouts/manage-payout-template.php:265
+#: templates/admin/payouts/manage-payout-template.php:108
 #: templates/admin/payouts/payouts-list-template.php:405
 msgid "Change Status to Pending"
 msgstr ""
@@ -1893,7 +1920,7 @@ msgid "Change Status to Not Confirmed"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:403
-#: templates/admin/payouts/manage-payout-template.php:266
+#: templates/admin/payouts/manage-payout-template.php:109
 #: templates/admin/payouts/payouts-list-template.php:406
 msgid "Change Status to Cancelled"
 msgstr ""
@@ -3155,78 +3182,78 @@ msgstr ""
 msgid "Payout #%d"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:108
-msgid "Payout Management"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:114
-msgid "Payout Actions"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:117
-msgid "Payout Status"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:123
-msgid "Change the current status of this payout."
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:127
-#: templates/front/affiliate-dashboard/payouts-section.php:82
-msgid "Transaction ID"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:134
-msgid "Enter the transaction ID"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:137
-msgid "It gets auto generated for the Wallet [Pro] payout."
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:145
-msgid "Withdrawal Details"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:150
-msgid "Payout Information"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:154
-msgid "Payout Amount"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:158
-msgid "Created Date"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:163
-msgid "Completed Date"
-msgstr ""
-
-#: templates/admin/payouts/manage-payout-template.php:264
+#: templates/admin/payouts/manage-payout-template.php:107
 msgid "Select an action"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:267
+#: templates/admin/payouts/manage-payout-template.php:110
 #: templates/admin/payouts/payouts-list-template.php:407
 msgid "Change Status to Completed"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:276
+#: templates/admin/payouts/manage-payout-template.php:118
+msgid "Payout Management"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:124
+msgid "Payout Actions"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:127
+msgid "Payout Status"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:133
+msgid "Change the current status of this payout."
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:137
+#: templates/front/affiliate-dashboard/payouts-section.php:82
+msgid "Transaction ID"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:144
+msgid "Enter the transaction ID"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:147
+msgid "It gets auto generated for the Wallet [Pro] payout."
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:155
+msgid "Withdrawal Details"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:160
+msgid "Payout Information"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:164
+msgid "Payout Amount"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:168
+msgid "Created Date"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:173
+msgid "Completed Date"
+msgstr ""
+
+#: templates/admin/payouts/manage-payout-template.php:277
 msgid "Commissions in this Payout"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:279
+#: templates/admin/payouts/manage-payout-template.php:280
 msgid "View All %d"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:441
+#: templates/admin/payouts/manage-payout-template.php:442
 #: templates/front/affiliate-dashboard/payouts-section.php:80
 msgid "Payment Method"
 msgstr ""
 
-#: templates/admin/payouts/manage-payout-template.php:464
+#: templates/admin/payouts/manage-payout-template.php:465
 msgid "Payment Info"
 msgstr ""
 
@@ -3614,7 +3641,7 @@ msgid "Affiliate Dashboard"
 msgstr ""
 
 #: templates/admin/commissions/commissions-list-template.php:170
-#: templates/admin/payouts/manage-payout-template.php:311
+#: templates/admin/payouts/manage-payout-template.php:312
 #: templates/admin/visits/visits-list-template.php:149
 #. translators: 1: first name 2: last name
 msgctxt "full name"
