@@ -65,8 +65,8 @@ if ( ! class_exists( 'DDFW_MCP_Log' ) && interface_exists( '\WP\MCP\Infrastructu
 					'ok'        => ! $failed,
 					'reason'    => $text( isset( $tags['failure_reason'] ) ? $tags['failure_reason'] : ( isset( $tags['error_code'] ) ? $tags['error_code'] : '' ), 40 ),
 					'code'      => $text( isset( $tags['error_code'] ) ? $tags['error_code'] : '', 60 ),
-					// What the tool said went wrong, as the assistant saw it.
-					'error'     => $text( $error, 200 ),
+					// What the tool said went wrong, as the assistant saw it, with email addresses blanked out.
+					'error'     => $text( preg_replace( '/[^\s@<>"\']+@[^\s@<>"\']+/', '[email]', (string) $error ), 200 ),
 					'ms'        => null === $duration_ms ? 0 : (int) round( $duration_ms ),
 				]
 			);

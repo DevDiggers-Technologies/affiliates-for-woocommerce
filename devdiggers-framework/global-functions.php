@@ -424,3 +424,19 @@ if ( ! function_exists( 'ddfw_locked_field' ) ) {
 	}
 }
 
+if ( ! function_exists( 'ddfw_initial_avatar' ) ) {
+	/**
+	 * Print a round avatar with the user's first initial. Local only: no Gravatar request.
+	 *
+	 * @param string $name  Display name.
+	 * @param string $class CSS class that sizes the avatar.
+	 * @return void
+	 */
+	function ddfw_initial_avatar( $name, $class ) {
+		$initial = function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( (string) $name, 0, 1 ) ) : strtoupper( substr( (string) $name, 0, 1 ) );
+		?>
+		<span class="<?php echo esc_attr( $class ); ?>" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#0256ff;color:#fff;font-size:20px;font-weight:600;line-height:1;" aria-hidden="true"><?php echo esc_html( $initial ); ?></span>
+		<?php
+	}
+}
+

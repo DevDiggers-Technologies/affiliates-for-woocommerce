@@ -98,7 +98,7 @@ $svg_tags = ddfw_kses_allowed_svg_tags();
 	<div class="ddfw-dashboard-container">
 		<div class="ddfw-dashboard-header">
 			<div class="ddfw-admin-avatar">
-				<img src="<?php echo esc_url( get_avatar_url( $current_user->ID, [ 'size' => 96 ] ) ); ?>" alt="" class="ddfw-avatar-image" />
+				<?php ddfw_initial_avatar( $current_user->display_name, 'ddfw-avatar-image' ); ?>
 			</div>
 			<div class="ddfw-dashboard-welcome">
 				<h1>

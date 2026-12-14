@@ -390,14 +390,29 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 		 * @return array
 		 */
 		protected static function read_request( $source ) {
-			$request = [];
+			$source = is_array( $source ) ? $source : [];
+			$field  = function ( $key ) use ( $source ) {
+				$value = isset( $source[ $key ] ) && is_string( $source[ $key ] ) ? $source[ $key ] : '';
+				return strlen( $value ) <= 2000 ? $value : '';
+			};
+			$state  = $field( 'state' );
+			$scopes = array_filter( array_map( 'sanitize_key', explode( ' ', sanitize_text_field( $field( 'scope' ) ) ) ) );
 
-			foreach ( [ 'client_id', 'redirect_uri', 'response_type', 'code_challenge', 'code_challenge_method', 'state', 'scope', 'resource' ] as $key ) {
-				$value           = isset( $source[ $key ] ) && is_string( $source[ $key ] ) ? $source[ $key ] : '';
-				$request[ $key ] = strlen( $value ) <= 2000 && ! preg_match( '/[\x00-\x1F\x7F]/', $value ) ? $value : '';
-			}
-
-			return $request;
+			return [
+				// The UUID issued when the app registered.
+				'client_id'             => preg_replace( '/[^a-f0-9-]/', '', strtolower( $field( 'client_id' ) ) ),
+				// Used only after an exact match with an address the app registered, so app schemes such as claude:// stay intact.
+				'redirect_uri'          => sanitize_text_field( $field( 'redirect_uri' ) ),
+				'response_type'         => sanitize_key( $field( 'response_type' ) ),
+				// PKCE: base64url characters only.
+				'code_challenge'        => preg_replace( '/[^A-Za-z0-9_-]/', '', $field( 'code_challenge' ) ),
+				'code_challenge_method' => preg_replace( '/[^A-Za-z0-9]/', '', $field( 'code_challenge_method' ) ),
+				// OAuth requires the opaque state to go back to the app unchanged, so it is validated, not rewritten:
+				// anything other than printable ASCII is dropped.
+				'state'                 => preg_match( '/^[\x21-\x7E]*$/', $state ) ? $state : '',
+				'scope'                 => implode( ' ', $scopes ),
+				'resource'              => esc_url_raw( $field( 'resource' ) ),
+			];
 		}
 
 		/**

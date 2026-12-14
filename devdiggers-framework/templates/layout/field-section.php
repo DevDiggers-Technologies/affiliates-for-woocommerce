@@ -13,6 +13,11 @@ use DevDiggers\Framework\Includes\DDFW_SVG;
 defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template scope variables are local include variables.
+// The header search reads settings tabs without drawing them (plugins that include this template directly).
+if ( DevDiggers\Framework\Includes\DDFW_Search::reading( $args ?? [] ) ) {
+	return;
+}
+
 if ( ! empty( $args ) && is_array( $args ) ) {
 	foreach ( $args as $key => $arg ) {
 		// A group made only of after_header_html (an upgrade block, a notice, a custom table)

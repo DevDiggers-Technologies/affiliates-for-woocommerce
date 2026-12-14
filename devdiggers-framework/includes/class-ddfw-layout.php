@@ -26,6 +26,11 @@ if ( ! class_exists( 'DDFW_Layout' ) ) {
 		 * @return void
 		 */
 		public function get_form_section_layout( $args, $setting_field_name = '', $form_submit_button = [], $form_id = '' ) {
+			// The header search reads settings tabs without drawing them.
+			if ( DDFW_Search::reading( $args ) ) {
+				return;
+			}
+
 			include DDFW_FILE . 'templates/layout/form-section.php';
 		}
 

@@ -66,6 +66,8 @@ if ( ! class_exists( 'DDFW_Plugin_Dashboard' ) ) {
 
 				static::$dashboard_slugs[] = $this->plugin_dashboard_slug;
 
+				DDFW_Search::register( $this->plugin_dashboard_slug, $args );
+
 				add_action( 'admin_menu', [ $this, 'add_plugin_submenu' ], 20 );
 				add_action( 'admin_head', [ $this, 'ddfw_admin_head' ] );
 				add_action( 'admin_enqueue_scripts', [ $this, 'add_turbo_config' ], 20 );
@@ -167,7 +169,6 @@ if ( ! class_exists( 'DDFW_Plugin_Dashboard' ) ) {
 				'prefetch'        => true,
 				'transitions'     => false, // View Transitions snapshot the whole admin page (~100 ms); opt in via the ddfw_turbo_config filter.
 				'dirtyGuard'      => true,
-				'licenseInterval' => 30,
 				'i18n'            => [
 					'unsavedChanges' => esc_html__( 'You have unsaved changes. Do you want to leave this page?', 'affiliates-for-woocommerce' ),
 					/* translators: %s: screen title. */

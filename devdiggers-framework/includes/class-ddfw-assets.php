@@ -210,6 +210,17 @@ if ( ! class_exists( 'DDFW_Assets' ) ) {
 
 			if ( strpos( $current_page, 'dd' ) !== false ) {
 				$prefix = str_replace( '-dashboard', '', $current_page );
+
+				// Only Pro plugins register for updates with a license key. A free DevDiggers plugin
+				// served by this (pro) framework copy has none, so it must not be sent to a License
+				// tab it does not have.
+				$updater     = ddfw_get_plugin_updater();
+				$license_key = '_' . $prefix . '_purchase_code';
+
+				if ( ! $updater || ! in_array( $license_key, array_column( $updater->get_registered_plugins(), 'license_option_key' ), true ) ) {
+					return $plugin;
+				}
+
 				$plugin = [
 					'page_slug'          => $current_page,
 					'configuration_menu' => 'configuration',

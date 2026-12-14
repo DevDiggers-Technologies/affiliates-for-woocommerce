@@ -415,7 +415,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 						echo esc_html(
 							sprintf(
 								/* translators: %d: days. */
-								_n( 'Every connection and tool call of the last %d day. Only which tool ran and when is stored, never what was asked.', 'Every connection and tool call of the last %d days. Only which tool ran and when is stored, never what was asked.', $log_days = max( 1, (int) apply_filters( 'ddfw_mcp_log_days', DDFW_MCP::LOG_DAYS ) ), 'affiliates-for-woocommerce' ), // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found -- Shown once.
+								_n( 'Every connection and tool call of the last %d day. It stores which tool ran, when, the names of the fields sent and any error the tool returned, with email addresses blanked out. The values sent are never stored.', 'Every connection and tool call of the last %d days. It stores which tool ran, when, the names of the fields sent and any error the tool returned, with email addresses blanked out. The values sent are never stored.', $log_days = max( 1, (int) apply_filters( 'ddfw_mcp_log_days', DDFW_MCP::LOG_DAYS ) ), 'affiliates-for-woocommerce' ), // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found -- Shown once.
 								$log_days
 							)
 						);

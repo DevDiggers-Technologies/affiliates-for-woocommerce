@@ -135,6 +135,11 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 
 			if ( ! empty( $args['custom_attributes'] ) && is_array( $args['custom_attributes'] ) ) {
 				foreach ( $args['custom_attributes'] as $attribute => $attribute_value ) {
+					// Event handler attributes (onclick, onfocus...) would run script: never printed.
+					if ( 0 === stripos( (string) $attribute, 'on' ) ) {
+						continue;
+					}
+
 					$custom_attributes[] = esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
 				}
 			}
@@ -488,7 +493,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 										<?php echo ! empty( $column['class'] ) ? 'class="' . esc_attr( implode( ' ', (array) $column['class'] ) ) . '"' : ''; ?>
 										<?php echo ! empty( $column['placeholder'] ) ? 'placeholder="' . esc_attr( $column['placeholder'] ) . '"' : ''; ?>
 										<?php echo isset( $column['min'] ) ? 'min="' . esc_attr( $column['min'] ) . '"' : ''; ?>
-										<?php echo ! empty( $column['custom_attributes'] ) ? implode( ' ', array_map( fn( $k, $v ) => esc_attr( $k ) . '="' . esc_attr( $v ) . '"', array_keys( $column['custom_attributes'] ), $column['custom_attributes'] ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each name and value is escaped above. ?>
+										<?php echo ! empty( $column['custom_attributes'] ) ? implode( ' ', array_map( fn( $k, $v ) => 0 === stripos( (string) $k, 'on' ) ? '' : esc_attr( $k ) . '="' . esc_attr( $v ) . '"', array_keys( $column['custom_attributes'] ), $column['custom_attributes'] ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each name and value is escaped above; on* names are dropped. ?>
 									/>
 									<?php echo wp_kses_post( isset( $column['suffix'] ) ? $column['suffix'] : '' ); ?>
 								</<?php echo esc_attr( $wrapper ); ?>>
