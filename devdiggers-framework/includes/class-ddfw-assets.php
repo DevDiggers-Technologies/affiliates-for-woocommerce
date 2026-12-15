@@ -214,7 +214,8 @@ if ( ! class_exists( 'DDFW_Assets' ) ) {
 				// Only Pro plugins register for updates with a license key. A free DevDiggers plugin
 				// served by this (pro) framework copy has none, so it must not be sent to a License
 				// tab it does not have.
-				$updater     = ddfw_get_plugin_updater();
+				// The free build strips the updater, and this helper with it.
+				$updater     = function_exists( 'ddfw_get_plugin_updater' ) ? ddfw_get_plugin_updater() : null;
 				$license_key = '_' . $prefix . '_purchase_code';
 
 				if ( ! $updater || ! in_array( $license_key, array_column( $updater->get_registered_plugins(), 'license_option_key' ), true ) ) {
