@@ -332,6 +332,29 @@ if ( ! class_exists( 'DDWCAF_Payout_Helper' ) ) {
 		 * @return int|boolean
 		 */
 		public function ddwcaf_pay_affiliate_unpaid_amount( $args, $reference = 'manually_by_admin' ) {
+			// One payout run per affiliate at a time: a double click or a request racing the
+			// scheduled payout must not pay the same commissions twice.
+			$lock = 'ddwcaf_payout_' . absint( $args[ 'affiliate_id' ] ?? 0 );
+
+			if ( ! $this->wpdb->get_var( $this->wpdb->prepare( 'SELECT GET_LOCK( %s, 10 )', $lock ) ) ) {
+				return false;
+			}
+
+			try {
+				return $this->ddwcaf_pay_affiliate_unpaid_amount_locked( $args, $reference );
+			} finally {
+				$this->wpdb->query( $this->wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock ) );
+			}
+		}
+
+		/**
+		 * Pay affiliate unpaid amount, run under the affiliate's payout lock
+		 *
+		 * @param array $args
+		 * @param string $reference
+		 * @return int|boolean
+		 */
+		private function ddwcaf_pay_affiliate_unpaid_amount_locked( $args, $reference ) {
 			extract( $args );
 
 			$conditions = $this->wpdb->prepare( " AND commissions.affiliate_id=%d", $affiliate_id );
@@ -345,9 +368,14 @@ if ( ! class_exists( 'DDWCAF_Payout_Helper' ) ) {
 				$conditions .= $this->wpdb->prepare( " AND commissions.created_at<=%s", $end_date );
 			}
 
-			if ( empty( $total_commission_amount ) ) {
-				$total_commission_amount = $this->commission_helper->ddwcaf_get_affiliate_total_pending_commissions_amount( $args );
+			// Read under the lock: commissions another run already claimed are no longer pending.
+			$commission_ids = $this->wpdb->get_results( "SELECT commissions.id FROM {$this->wpdb->ddwcaf_commissions} as commissions WHERE 1=1 $conditions", ARRAY_A );
+
+			if ( empty( $commission_ids ) ) {
+				return false;
 			}
+
+			$total_commission_amount = $this->commission_helper->ddwcaf_get_affiliate_total_pending_commissions_amount( $args );
 
 			if ( empty( $total_commission_amount ) ) {
 				return false;
@@ -371,8 +399,6 @@ if ( ! class_exists( 'DDWCAF_Payout_Helper' ) ) {
 			$payout_id = $this->ddwcaf_save_payout( $payout_args );
 
 			$payout_args[ 'id' ] = $payout_id;
-
-			$commission_ids = $this->wpdb->get_results( "SELECT commissions.id FROM {$this->wpdb->ddwcaf_commissions} as commissions WHERE 1=1 $conditions", ARRAY_A );
 
 			$commission_ids_query          = '';
 			$commissionsmeta_insert_values = '';

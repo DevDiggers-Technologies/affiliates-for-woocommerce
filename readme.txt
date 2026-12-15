@@ -386,6 +386,13 @@ To build from source:
 * Updated the bundled DevDiggers framework to 1.3.0. The title bar with the Save button now stays visible on desktop while you scroll an edit screen, and admin charts and pickers no longer break when another theme or plugin replaces the shared select2 script.
 * Security: creating payouts now checks the user's permission and validates the affiliate IDs.
 * Security: the Top Products report only accepts known columns as its sort order.
+* Security: bank details an affiliate saves are stored as plain text and escaped wherever they are shown, including the admin Payouts list.
+* Security: the affiliate dashboard's paged commissions table only returns the signed in affiliate's own commissions.
+* Security: the affiliate settings form only works for affiliates, and the Become an Affiliate form only for users in an allowed role who are not affiliates yet.
+* Security: payout runs for one affiliate can no longer overlap, so a double click cannot create two payouts for the same commissions.
+* Fixed the "Undefined variable $permalink" PHP warning when no affiliate dashboard page is set, and the My Account dashboard option now works without picking a page.
+* Fixed a fatal error when a link with apply-promocode was opened outside the shop, such as on a REST or cron request.
+* Fixed affiliates earning commission on their own orders placed as a guest with their account email.
 
 = 2.4.0 =
 * Improved the Dashboard so its figures match the Pro Reports page. Refunded commission no longer counts as earnings, and each card now shows the previous period's figure.
@@ -476,7 +483,7 @@ To build from source:
 == Upgrade Notice ==
 
 = 2.5.0 =
-Adds AI assistant (MCP) support with the new DevDiggers AI & MCP page, and security fixes for payouts and the Top Products report. Recommended for all users.
+Adds AI assistant (MCP) support with the new DevDiggers AI & MCP page, and security fixes for payouts, affiliate bank details, the commissions table and the Top Products report. Strongly recommended for all users.
 
 = 2.4.0 =
 Faster Dashboard with figures that match the Pro Reports page, counts on the list status tabs, and date filter fixes. Recommended for all users.
