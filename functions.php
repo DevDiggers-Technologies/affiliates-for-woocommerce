@@ -7,11 +7,11 @@
  * Author URI: https://devdiggers.com/
  * Version: 2.5.0
  * Requires at least: 6.9
+ * Requires PHP: 7.4
  * Text Domain: affiliates-for-woocommerce
  * Domain Path: /i18n
  * WC requires at least: 9.0.0
  * WC tested up to: 11.2
- * WP requires at least: 6.5
  * WP tested up to: 7.2
  * DevDiggersPrefix: ddwcaf
  * Requires Plugins: woocommerce
