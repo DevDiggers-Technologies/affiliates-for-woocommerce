@@ -13,7 +13,7 @@
   * `Tested up to: 11.2`
 
 **Requires PHP**: `7.4`
-**Stable tag**: `2.5.0`
+**Stable tag**: `2.5.1`
 **License**: `GPL v3.0`
 
 ## Description
@@ -185,6 +185,9 @@ npm run build
 [Documentation](https://docs.devdiggers.com/woocommerce-affiliates/) | [Support forum](https://wordpress.org/support/plugin/affiliates-for-woocommerce/) | [Contact DevDiggers](https://devdiggers.com/contact/)
 
 ## Changelog
+
+**= 2.5.1 =**
+* Fixed: With a DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
 
 **= 2.5.0 =**
 * Added AI assistants (MCP): ask Claude, ChatGPT, Cursor, VS Code or any MCP client about your affiliate program, affiliates and applications, referrals and commissions, payouts and payouts due, top affiliates and products, and referral visits. Optional tools let the assistant approve, reject or ban an affiliate and approve or cancel a commission; they stay off until you allow them.

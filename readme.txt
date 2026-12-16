@@ -9,7 +9,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.0.0
 WC tested up to: 11.2
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -380,6 +380,9 @@ To build from source:
 
 == Changelog ==
 
+= 2.5.1 =
+* Fixed: With a DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
+
 = 2.5.0 =
 * Added AI assistants (MCP): ask Claude, ChatGPT, Cursor, VS Code or any MCP client about your affiliate program, affiliates and applications, referrals and commissions, payouts and payouts due, top affiliates and products, and referral visits. Optional tools let the assistant approve, reject or ban an affiliate and approve or cancel a commission; they stay off until you allow them.
 * Added the DevDiggers Plugins > AI & MCP page: connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress, with nothing to copy. Switch each plugin and each write tool on or off, test tools in the Try panel and review every call in the activity log.
@@ -483,6 +486,9 @@ To build from source:
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Fixes a fatal error on sites that also run a DevDiggers Pro plugin. Recommended update.
 
 = 2.5.0 =
 Adds AI assistant (MCP) support with the new DevDiggers AI & MCP page, and security fixes for payouts, affiliate bank details, the commissions table and the Top Products report. Strongly recommended for all users.
