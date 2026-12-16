@@ -83,7 +83,10 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
 
                                 <div class="ddfw-setup-wizard-actions">
                                     <div class="ddfw-setup-wizard-actions-left">
-                                        <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ), 'ddfw_skip_setup_wizard_' . $plugin_slug ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'affiliates-for-woocommerce' ); ?></a>
+                                        <?php // On the last step everything is saved: Finish and Skip would do the same. ?>
+                                        <?php if ( array_key_last( $steps ) !== $id ) : ?>
+                                            <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ), 'ddfw_skip_setup_wizard_' . $plugin_slug ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'affiliates-for-woocommerce' ); ?></a>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="ddfw-setup-wizard-actions-right">
                                         <?php if ( array_key_first( $steps ) !== $id ) : ?>

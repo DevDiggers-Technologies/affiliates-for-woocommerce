@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: DevDiggers Framework 1.3.1\n"
+"Project-Id-Version: DevDiggers Framework 1.3.2\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/devdiggers-framework\n"
-"POT-Creation-Date: 2026-12-16 10:16:04+00:00\n"
+"POT-Creation-Date: 2026-12-16 19:20:31+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -25,24 +25,31 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: devdiggers-framework/global-functions.php:306 global-functions.php:306
+#: devdiggers-framework/global-functions.php:317 global-functions.php:317
 msgid "PRO"
 msgstr ""
 
-#: devdiggers-framework/global-functions.php:357 global-functions.php:357
+#: devdiggers-framework/global-functions.php:380
+#: devdiggers-framework/templates/layout/mcp.php:595
+#: devdiggers-framework/templates/layout/mcp.php:675 global-functions.php:380
+#: templates/layout/mcp.php:595 templates/layout/mcp.php:675
+msgid "Close"
+msgstr ""
+
+#: devdiggers-framework/global-functions.php:423 global-functions.php:423
 msgid "Nothing here yet"
 msgstr ""
 
-#: devdiggers-framework/global-functions.php:512 global-functions.php:512
+#: devdiggers-framework/global-functions.php:578 global-functions.php:578
 #. translators: %s: Plugin Prefix
 msgid "License Deactivated for %s"
 msgstr ""
 
-#: devdiggers-framework/global-functions.php:518 global-functions.php:518
+#: devdiggers-framework/global-functions.php:584 global-functions.php:584
 msgid "License not found or deactivation failed"
 msgstr ""
 
-#: devdiggers-framework/global-functions.php:518 global-functions.php:518
+#: devdiggers-framework/global-functions.php:584 global-functions.php:584
 msgid "Deactivation Failed"
 msgstr ""
 
@@ -1985,12 +1992,6 @@ msgstr ""
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: devdiggers-framework/templates/layout/mcp.php:595
-#: devdiggers-framework/templates/layout/mcp.php:675
-#: templates/layout/mcp.php:595 templates/layout/mcp.php:675
-msgid "Close"
-msgstr ""
-
 #: devdiggers-framework/templates/layout/mcp.php:599
 #: templates/layout/mcp.php:599
 msgid "Which app do you use?"
@@ -2056,23 +2057,23 @@ msgstr ""
 msgid "Step %1$s of %2$s"
 msgstr ""
 
-#: devdiggers-framework/templates/layout/setup-wizard.php:89
-#: templates/layout/setup-wizard.php:89
+#: devdiggers-framework/templates/layout/setup-wizard.php:91
+#: templates/layout/setup-wizard.php:91
 msgid "Skip Setup"
 msgstr ""
 
-#: devdiggers-framework/templates/layout/setup-wizard.php:100
-#: templates/layout/setup-wizard.php:100
+#: devdiggers-framework/templates/layout/setup-wizard.php:103
+#: templates/layout/setup-wizard.php:103
 msgid "Go Back"
 msgstr ""
 
-#: devdiggers-framework/templates/layout/setup-wizard.php:105
-#: templates/layout/setup-wizard.php:105
+#: devdiggers-framework/templates/layout/setup-wizard.php:108
+#: templates/layout/setup-wizard.php:108
 msgid "Finish"
 msgstr ""
 
-#: devdiggers-framework/templates/layout/setup-wizard.php:110
-#: templates/layout/setup-wizard.php:110
+#: devdiggers-framework/templates/layout/setup-wizard.php:113
+#: templates/layout/setup-wizard.php:113
 msgid "Continue"
 msgstr ""
 

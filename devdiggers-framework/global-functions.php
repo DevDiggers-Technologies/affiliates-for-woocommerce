@@ -185,37 +185,48 @@ if ( ! function_exists( 'ddfw_kses_allowed_form_html' ) ) {
 		$allowed = array_merge( wp_kses_allowed_html( 'post' ), ddfw_kses_allowed_svg_tags() );
 
 		$global_attrs = [
-			'id'           => true,
-			'class'        => true,
-			'style'        => true,
-			'title'        => true,
-			'name'         => true,
-			'value'        => true,
-			'data-*'       => true,
-			'aria-*'       => true,
-			'role'         => true,
-			'tabindex'     => true,
-			'placeholder'  => true,
-			'autocomplete' => true,
-			'spellcheck'   => true,
-			'required'     => true,
-			'disabled'     => true,
-			'readonly'     => true,
-			'checked'      => true,
-			'selected'     => true,
-			'multiple'     => true,
-			'min'          => true,
-			'max'          => true,
-			'step'         => true,
-			'minlength'    => true,
-			'maxlength'    => true,
-			'pattern'      => true,
-			'rows'         => true,
-			'cols'         => true,
-			'size'         => true,
-			'for'          => true,
-			'type'         => true,
-			'accept'       => true,
+			'id'               => true,
+			'class'            => true,
+			'style'            => true,
+			'title'            => true,
+			'name'             => true,
+			'value'            => true,
+			'data-*'           => true,
+			// wp_kses() expands data-* only; each ARIA attribute must be named or it is stripped.
+			'aria-describedby' => true,
+			'aria-label'       => true,
+			'aria-labelledby'  => true,
+			'aria-hidden'      => true,
+			'aria-live'        => true,
+			'aria-expanded'    => true,
+			'aria-controls'    => true,
+			'aria-haspopup'    => true,
+			'aria-required'    => true,
+			'aria-invalid'     => true,
+			'aria-current'     => true,
+			'role'             => true,
+			'tabindex'         => true,
+			'placeholder'      => true,
+			'autocomplete'     => true,
+			'spellcheck'       => true,
+			'required'         => true,
+			'disabled'         => true,
+			'readonly'         => true,
+			'checked'          => true,
+			'selected'         => true,
+			'multiple'         => true,
+			'min'              => true,
+			'max'              => true,
+			'step'             => true,
+			'minlength'        => true,
+			'maxlength'        => true,
+			'pattern'          => true,
+			'rows'             => true,
+			'cols'             => true,
+			'size'             => true,
+			'for'              => true,
+			'type'             => true,
+			'accept'           => true,
 		];
 
 		$allowed['input']    = $global_attrs;
@@ -328,6 +339,61 @@ if ( ! function_exists( 'ddfw_get_devdiggers_plugin_menu_icon_src' ) ) {
 	 */
 	function ddfw_get_devdiggers_plugin_menu_icon_src() {
 		return DDFW_URL . 'assets/images/devdiggers-logo.svg';
+	}
+}
+
+if ( ! function_exists( 'ddfw_drawer_start' ) ) {
+	/**
+	 * Open a drawer: a panel that slides in from the right over the page, for adding or editing one thing
+	 * without leaving the list ( add a bin, register serial numbers ). Any element with
+	 * data-ddfw-drawer="{id}" opens it; Escape, the close button, a click outside or an element with
+	 * data-ddfw-drawer-close closes it. Put the form inside, then call ddfw_drawer_end(). A form-table in a
+	 * drawer stacks its labels above full-width fields.
+	 *
+	 * @param array $args {
+	 *     @type string $id          Required. Element id, referenced by the opener.
+	 *     @type string $title       Required. Heading, already translated.
+	 *     @type string $description Optional. One sentence under the heading, already translated.
+	 *     @type bool   $open        Optional. Open on page load ( e.g. to show the errors of a failed submit ).
+	 * }
+	 * @return void
+	 */
+	function ddfw_drawer_start( $args ) {
+		$args = wp_parse_args(
+			$args,
+			[
+				'id'          => '',
+				'title'       => '',
+				'description' => '',
+				'open'        => false,
+			]
+		);
+		?>
+		<dialog id="<?php echo esc_attr( $args['id'] ); ?>" class="ddfw-drawer" aria-labelledby="<?php echo esc_attr( $args['id'] ); ?>-title"<?php echo $args['open'] ? ' data-ddfw-drawer-open-on-load' : ''; ?>>
+			<div class="ddfw-drawer-head">
+				<div>
+					<h2 id="<?php echo esc_attr( $args['id'] ); ?>-title"><?php echo esc_html( $args['title'] ); ?></h2>
+					<?php if ( $args['description'] ) : ?>
+						<p><?php echo esc_html( $args['description'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<button type="button" class="ddfw-drawer-close" data-ddfw-drawer-close aria-label="<?php esc_attr_e( 'Close', 'affiliates-for-woocommerce' ); ?>">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+				</button>
+			</div>
+			<div class="ddfw-drawer-body">
+		<?php
+	}
+}
+
+if ( ! function_exists( 'ddfw_drawer_end' ) ) {
+	/**
+	 * Close a drawer opened with ddfw_drawer_start().
+	 *
+	 * @return void
+	 */
+	function ddfw_drawer_end() {
+		echo '</div></dialog>';
 	}
 }
 
