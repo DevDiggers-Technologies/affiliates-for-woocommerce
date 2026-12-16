@@ -383,7 +383,8 @@ To build from source:
 = 2.5.0 =
 * Added AI assistants (MCP): ask Claude, ChatGPT, Cursor, VS Code or any MCP client about your affiliate program, affiliates and applications, referrals and commissions, payouts and payouts due, top affiliates and products, and referral visits. Optional tools let the assistant approve, reject or ban an affiliate and approve or cancel a commission; they stay off until you allow them.
 * Added the DevDiggers Plugins > AI & MCP page: connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress, with nothing to copy. Switch each plugin and each write tool on or off, test tools in the Try panel and review every call in the activity log.
-* Updated the bundled DevDiggers framework to 1.3.0. The title bar with the Save button now stays visible on desktop while you scroll an edit screen, and admin charts and pickers no longer break when another theme or plugin replaces the shared select2 script.
+* Added a Search button in the plugin header (or press Ctrl/Cmd + K) that finds affiliates, commissions, payouts and settings from any plugin screen.
+* Updated the bundled DevDiggers framework to 1.3.1. The title bar with the Save button now stays visible on desktop while you scroll an edit screen, and admin charts and pickers no longer break when another theme or plugin replaces the shared select2 script.
 * Security: creating payouts now checks the user's permission and validates the affiliate IDs.
 * Security: the Top Products report only accepts known columns as its sort order.
 * Security: bank details an affiliate saves are stored as plain text and escaped wherever they are shown, including the admin Payouts list.
@@ -393,6 +394,7 @@ To build from source:
 * Fixed the "Undefined variable $permalink" PHP warning when no affiliate dashboard page is set, and the My Account dashboard option now works without picking a page.
 * Fixed a fatal error when a link with apply-promocode was opened outside the shop, such as on a REST or cron request.
 * Fixed affiliates earning commission on their own orders placed as a guest with their account email.
+* Fixed the payout status dropdown on the Manage Payout screen, which showed no options.
 
 = 2.4.0 =
 * Improved the Dashboard so its figures match the Pro Reports page. Refunded commission no longer counts as earnings, and each card now shows the previous period's figure.
