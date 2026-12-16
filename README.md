@@ -6,7 +6,7 @@
 
 **WordPress**
   * `Requires at least: 6.5`
-  * `Tested up to: 7.1`
+  * `Tested up to: 7.2`
 
 **WooCommerce**
   * `Requires at least: 9.0.0`
