@@ -12,7 +12,7 @@
  * WC requires at least: 9.0.0
  * WC tested up to: 11.2
  * WP requires at least: 6.5
- * WP tested up to: 7.1
+ * WP tested up to: 7.2
  * DevDiggersPrefix: ddwcaf
  * Requires Plugins: woocommerce
  * License: GNU General Public License v3.0

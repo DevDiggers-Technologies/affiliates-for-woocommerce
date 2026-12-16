@@ -29,7 +29,7 @@ if ( ! empty( $args ) && is_array( $args ) ) {
 			continue;
 		}
 		?>
-		<div class="ddfw-fields-section <?php echo esc_attr( $arg[ 'class' ] ?? '' ); ?>" id="<?php echo esc_attr( $arg[ 'id' ] ?? '' ); ?>">
+		<div class="ddfw-fields-section <?php echo esc_attr( $arg[ 'class' ] ?? '' ); ?>" <?php echo ! empty( $arg['id'] ) ? 'id="' . esc_attr( $arg['id'] ) . '"' : ''; ?>>
 			<?php
 			if ( ! empty( $arg[ 'header' ] ) && is_array( $arg[ 'header' ] ) ) {
 				ddfw_fields_heading( $arg[ 'header' ] );

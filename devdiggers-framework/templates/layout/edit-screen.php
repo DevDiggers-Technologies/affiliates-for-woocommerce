@@ -56,7 +56,7 @@ settings_errors();
 	<div class="ddfw-edit-screen-bar">
 		<div class="ddfw-edit-screen-bar-title">
 			<div class="ddfw-edit-screen-bar-heading">
-				<h2><?php echo esc_html( $screen_header['heading'] ); ?></h2>
+				<h1><?php echo esc_html( $screen_header['heading'] ); ?></h1>
 
 				<?php if ( ! empty( $screen_header['back_button_url'] ) ) : ?>
 					<?php // Beside the heading on its baseline, not above it and not as a button: the way out of a detail screen is navigation, and it belongs with the name of the thing being edited. ?>
