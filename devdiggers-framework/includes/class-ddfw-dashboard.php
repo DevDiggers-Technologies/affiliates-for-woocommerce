@@ -131,7 +131,8 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 
 			// Detail screens ( e.g. a single user ) can point the header at a specific entity instead
 			// of the current admin: override the avatar and add a back link.
-			$avatar_url = ! empty( $header['avatar_url'] ) ? $header['avatar_url'] : get_avatar_url( $current_user->ID, [ 'size' => 48 ] );
+			// No Gravatar for the current admin: it would send their email hash to a third party.
+			$avatar_url = ! empty( $header['avatar_url'] ) ? $header['avatar_url'] : '';
 			$back_link  = isset( $header['back_link'] ) && is_array( $header['back_link'] ) ? $header['back_link'] : [];
 			?>
 			<?php // Admin notices are moved after this marker; without it WordPress put them after the first heading, inside the welcome line. ?>
@@ -142,7 +143,11 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 						<div class="ddfw-dash-welcome-content">
 							<?php if ( $show_avatar ) : ?>
 								<div class="ddfw-dash-admin-avatar">
-									<img src="<?php echo esc_url( $avatar_url ); ?>" alt="<?php echo esc_attr( $welcome ); ?>" class="ddfw-dash-avatar-image" />
+									<?php if ( $avatar_url ) : ?>
+										<img src="<?php echo esc_url( $avatar_url ); ?>" alt="<?php echo esc_attr( $welcome ); ?>" class="ddfw-dash-avatar-image" />
+									<?php else : ?>
+										<?php ddfw_initial_avatar( $current_user->display_name, 'ddfw-dash-avatar-image' ); ?>
+									<?php endif; ?>
 								</div>
 							<?php endif; ?>
 							<div class="ddfw-dash-welcome-message">

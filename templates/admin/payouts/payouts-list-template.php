@@ -156,9 +156,9 @@ if ( ! class_exists( 'DDWCAF_Payouts_List_Template' ) ) {
                         <?php
 						$payment_info = maybe_unserialize( $payout[ 'payment_info' ] );
                         if ( 'bacs' === $payout[ 'payment_method' ] ) {
-                            echo sprintf( esc_html__( 'Account Name: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'account_name' ] ) ? $payment_info[ 'account_name' ] : '' ) . '<br />';
-                            echo sprintf( esc_html__( 'IBAN: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'iban' ] ) ? $payment_info[ 'iban' ] : '' ) . '<br />';
-                            echo sprintf( esc_html__( 'Swift Code: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'swift_code' ] ) ? $payment_info[ 'swift_code' ] : '' );
+                            echo sprintf( esc_html__( 'Account Name: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'account_name' ] ) ? esc_html( $payment_info[ 'account_name' ] ) : '' ) . '<br />';
+                            echo sprintf( esc_html__( 'IBAN: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'iban' ] ) ? esc_html( $payment_info[ 'iban' ] ) : '' ) . '<br />';
+                            echo sprintf( esc_html__( 'Swift Code: %s', 'affiliates-for-woocommerce' ), ! empty( $payment_info[ 'swift_code' ] ) ? esc_html( $payment_info[ 'swift_code' ] ) : '' );
                         } else {
                             echo apply_filters( 'ddwcaf_modify_display_payment_info', esc_html( ! empty( $payout[ 'payment_info' ] ) ? $payout[ 'payment_info' ] : 'N/A' ), $payout );
 						}

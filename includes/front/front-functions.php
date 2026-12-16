@@ -382,12 +382,13 @@ if ( ! class_exists( 'DDWCAF_Front_Functions' ) ) {
          * @return void
          */
         public function ddwcaf_handle_wp_loaded() {
-			if ( ! empty( $_GET[ 'apply-promocode' ] ) ) {
-				WC()->cart->add_discount( $_GET[ 'apply-promocode' ] );
+			if ( ! empty( $_GET[ 'apply-promocode' ] ) && WC()->cart ) {
+				WC()->cart->add_discount( wc_format_coupon_code( wp_unslash( $_GET[ 'apply-promocode' ] ) ) );
 			}
 
 			if ( ! empty( $_POST[ 'ddwcaf_nonce' ] ) && wp_verify_nonce( $_POST[ 'ddwcaf_nonce' ], 'ddwcaf_nonce_action' ) ) {
-				if ( ! empty( $_POST[ 'ddwcaf_affiliate_info_submit' ] ) ) {
+				// Same rule as the form itself: only a user who is not an affiliate yet, in an allowed role.
+				if ( ! empty( $_POST[ 'ddwcaf_affiliate_info_submit' ] ) && is_user_logged_in() && ! $this->affiliate_helper->ddwcaf_is_user_affiliate() && $this->affiliate_helper->ddwcaf_is_user_allowed_for_affiliate() ) {
 					$affiliate_registration_fields = $this->affiliate_helper->ddwcaf_get_affiliate_registration_fields();
 
 					usort( $affiliate_registration_fields, function( $first, $second ) {
@@ -416,12 +417,12 @@ if ( ! class_exists( 'DDWCAF_Front_Functions' ) ) {
 					exit();
 				}
 
-				if ( ! empty( $_POST[ 'ddwcaf_affiliate_settings_submit' ] ) ) {
+				if ( ! empty( $_POST[ 'ddwcaf_affiliate_settings_submit' ] ) && is_user_logged_in() && $this->affiliate_helper->ddwcaf_is_user_affiliate() ) {
 					$user    = wp_get_current_user();
 					$user_id = $user->ID;
 
-					$this->affiliate_helper->ddwcaf_update_affiliate_withdrawal_methods( $user_id, $_POST[ '_ddwcaf_withdrawal_methods' ] );
-					$this->affiliate_helper->ddwcaf_update_affiliate_default_withdrawal_method( $user_id, $_POST[ '_ddwcaf_default_withdrawal_method' ] );
+					$this->affiliate_helper->ddwcaf_update_affiliate_withdrawal_methods( $user_id, $_POST[ '_ddwcaf_withdrawal_methods' ] ?? [] );
+					$this->affiliate_helper->ddwcaf_update_affiliate_default_withdrawal_method( $user_id, $_POST[ '_ddwcaf_default_withdrawal_method' ] ?? '' );
 
 					wc_add_notice( esc_html__( 'Settings saved successfully.', 'affiliates-for-woocommerce' ), 'success' );
 					wp_safe_redirect( $_SERVER[ 'HTTP_REFERER' ] );
@@ -547,7 +548,7 @@ if ( ! class_exists( 'DDWCAF_Front_Functions' ) ) {
 
 			$affiliate_data = get_userdata( $affiliate_id );
 
-			if ( $order->get_customer_id() == $affiliate_id || $order->get_customer_id() === $affiliate_data->user_email ) {
+			if ( ! $affiliate_data || $order->get_customer_id() == $affiliate_id || 0 === strcasecmp( (string) $order->get_billing_email(), $affiliate_data->user_email ) ) {
 				return;
 			}
 

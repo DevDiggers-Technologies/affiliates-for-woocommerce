@@ -94,6 +94,12 @@ if ( ! class_exists( 'DDWCAF_Admin_Dashboard' ) ) {
                 'slug'                    => 'ddwcaf-dashboard',
                 'plugin_name'             => $plugin_name,
                 'screen_options_callback' => [ $this, 'add_screen_options' ],
+                'search'                  => [
+                    'placeholder' => esc_html__( 'Search affiliates, commissions, payouts and settings', 'affiliates-for-woocommerce' ),
+                    'index'       => [ $this, 'ddwcaf_search_index' ],
+                    'callback'    => [ $this, 'ddwcaf_search_find' ],
+                    'sources'     => [ 'orders' ],
+                ],
                 'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-affiliates/?utm_source=plugin-dashboard&utm_medium=upgrade-link&utm_campaign=affiliates-for-woocommerce',
                 'menus'                   => [
                     'dashboard'      => [
@@ -253,6 +259,119 @@ if ( ! class_exists( 'DDWCAF_Admin_Dashboard' ) ) {
 
             do_action( 'ddwcaf_admin_menu_action' );
         }
+
+		/**
+		 * What the header search matches in the browser: the actions that start something.
+		 *
+		 * @return array Items for the framework search.
+		 */
+		public function ddwcaf_search_index() {
+			if ( ! current_user_can( 'create_users' ) ) {
+				return [];
+			}
+
+			return [
+				[
+					'title'    => __( 'Add an affiliate', 'affiliates-for-woocommerce' ),
+					'url'      => admin_url( 'user-new.php?ddwcaf-add-affiliate=1' ),
+					'group'    => __( 'Actions', 'affiliates-for-woocommerce' ),
+					'keywords' => __( 'new create add partner referrer user', 'affiliates-for-woocommerce' ),
+				],
+			];
+		}
+
+		/**
+		 * Live records for the header search: affiliates by name, email or ID; commissions by ID or order; payouts by
+		 * ID, transaction ID or affiliate.
+		 *
+		 * @param string $term What was typed.
+		 * @return array Groups.
+		 */
+		public function ddwcaf_search_find( $term ) {
+			global $wpdb;
+
+			if ( ! current_user_can( ddfw_get_menu_capability() ) && ! current_user_can( 'manage_options' ) ) {
+				return [];
+			}
+
+			$limit  = \DevDiggers\Framework\Includes\DDFW_Search::LIMIT;
+			$number = absint( ltrim( $term, '#' ) );
+			$like   = '%' . $wpdb->esc_like( $term ) . '%';
+			$base   = 'admin.php?page=ddwcaf-dashboard&menu=';
+			$format = get_option( 'date_format' );
+			$groups = [];
+
+			// Affiliates.
+			$ids   = $number ? [ $number ] : [];
+			$ids   = array_merge( $ids, get_users( [ 'role' => 'ddwcaf_affiliate', 'number' => $limit, 'fields' => 'ID', 'orderby' => 'ID', 'order' => 'DESC', 'search' => '*' . $term . '*', 'search_columns' => [ 'user_login', 'user_email', 'user_nicename', 'display_name' ] ] ) );
+			$items = [];
+
+			foreach ( array_unique( array_map( 'absint', $ids ) ) as $id ) {
+				$user = get_userdata( $id );
+
+				if ( ! $user || ! in_array( 'ddwcaf_affiliate', (array) $user->roles, true ) ) {
+					continue;
+				}
+
+				$items[] = [
+					'title' => $user->display_name,
+					'url'   => admin_url( $base . 'affiliates&action=view&id=' . $id ),
+					'meta'  => implode( ' · ', [ $user->user_email, $this->affiliate_helper->ddwcaf_get_translation( $this->affiliate_helper->ddwcaf_get_affiliate_status( $id ) ) ] ),
+				];
+
+				if ( count( $items ) >= $limit ) {
+					break;
+				}
+			}
+
+			$groups[] = [
+				'label' => __( 'Affiliates', 'affiliates-for-woocommerce' ),
+				'items' => $items,
+			];
+
+			// Commissions, by their own ID or their order's.
+			if ( $number ) {
+				$helper = new \DDWCAffiliates\Helper\Commission\DDWCAF_Commission_Helper( $this->ddwcaf_configuration );
+				$items  = [];
+				$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT id, affiliate_id, order_id, commission, status, created_at FROM {$wpdb->prefix}ddwcaf_commissions WHERE id = %d OR order_id = %d ORDER BY id DESC LIMIT %d", $number, $number, $limit ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Plugin table, read only.
+
+				foreach ( $rows as $row ) {
+					$user    = get_userdata( $row->affiliate_id );
+					$items[] = [
+						/* translators: 1: commission ID, 2: order number */
+						'title' => sprintf( __( 'Commission #%1$s, order #%2$s', 'affiliates-for-woocommerce' ), $row->id, $row->order_id ),
+						'url'   => admin_url( $base . 'commissions&s=' . $row->id ),
+						'meta'  => implode( ' · ', array_filter( [ $user ? $user->display_name : '', $helper->ddwcaf_get_translation( $row->status ), wp_strip_all_tags( wc_price( $row->commission ) ), mysql2date( $format, $row->created_at ) ] ) ),
+					];
+				}
+
+				$groups[] = [
+					'label' => __( 'Commissions', 'affiliates-for-woocommerce' ),
+					'items' => $items,
+				];
+			}
+
+			// Payouts.
+			$helper = new \DDWCAffiliates\Helper\Payout\DDWCAF_Payout_Helper( $this->ddwcaf_configuration );
+			$items  = [];
+			$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT payouts.id, payouts.amount, payouts.status, payouts.created_at, users.display_name FROM {$wpdb->prefix}ddwcaf_payouts AS payouts LEFT JOIN {$wpdb->users} AS users ON users.ID = payouts.affiliate_id WHERE payouts.id = %d OR payouts.transaction_id = %s OR users.display_name LIKE %s OR users.user_email LIKE %s ORDER BY payouts.id DESC LIMIT %d", $number, $term, $like, $like, $limit ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Plugin table, read only.
+
+			foreach ( $rows as $row ) {
+				$items[] = [
+					/* translators: %s: payout ID */
+					'title' => sprintf( __( 'Payout #%s', 'affiliates-for-woocommerce' ), $row->id ),
+					'url'   => admin_url( $base . 'payouts&tab=manage&id=' . $row->id ),
+					'meta'  => implode( ' · ', array_filter( [ $row->display_name, $helper->ddwcaf_get_translation( $row->status ), wp_strip_all_tags( wc_price( $row->amount ) ), mysql2date( $format, $row->created_at ) ] ) ),
+				];
+			}
+
+			$groups[] = [
+				'label' => __( 'Payouts', 'affiliates-for-woocommerce' ),
+				'items' => $items,
+			];
+
+			return $groups;
+		}
 
         /**
          * Add screen options function

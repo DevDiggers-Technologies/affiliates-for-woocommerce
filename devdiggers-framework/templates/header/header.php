@@ -8,6 +8,7 @@
  */
 
 use DevDiggers\Framework\Includes\DDFW_SVG;
+use DevDiggers\Framework\Includes\DDFW_Search;
 
 defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 
@@ -64,8 +65,14 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 			}
 			?>
 		</ul>
-		<div class="ddfw-upgrade-to-pro-button-wrapper">
+		<div class="ddfw-upgrade-to-pro-button-wrapper ddfw-header-actions">
 			<?php
+			if ( DDFW_Search::enabled( $page ) ) {
+				?>
+				<button type="button" class="ddfw-search-open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" aria-label="<?php esc_attr_e( 'Search', 'affiliates-for-woocommerce' ); ?>"><span class="ddfw-search-open-label" aria-hidden="true"><?php esc_html_e( 'Search', 'affiliates-for-woocommerce' ); ?></span><kbd class="ddfw-search-open-key" aria-hidden="true">Ctrl K</kbd></button>
+				<?php
+			}
+
 			if ( ! empty( $this->args[ 'upgrade_url' ] ) ) {
 				?>
 				<a href="<?php echo esc_url( $this->args[ 'upgrade_url' ] ); ?>" target="_blank" class="ddfw-upgrade-to-pro-button">
@@ -76,7 +83,8 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 						[ 'size' => 15 ]
 					);
 					?>
-					<?php esc_html_e( 'Upgrade to Pro', 'affiliates-for-woocommerce' ); ?>
+					<span class="ddfw-upgrade-to-pro-label"><?php esc_html_e( 'Upgrade to Pro', 'affiliates-for-woocommerce' ); ?></span>
+					<span class="ddfw-upgrade-to-pro-short" aria-hidden="true"><?php echo esc_html_x( 'Pro', 'short upgrade button on phones', 'affiliates-for-woocommerce' ); ?></span>
 				</a>
 				<?php
 			}

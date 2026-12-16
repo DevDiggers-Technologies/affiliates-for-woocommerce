@@ -70,8 +70,8 @@ if ( ! class_exists( 'DDWCAF_Manage_Affiliate_Template' ) ) {
 
                 $commission_helper->ddwcaf_update_affiliate_commission_rate( $affiliate_id, ! empty( $_POST[ '_ddwcaf_commission_rate' ] ) ? sanitize_text_field( wp_unslash( $_POST[ '_ddwcaf_commission_rate' ] ) ) : '' );
                 $affiliate_helper->ddwcaf_prepare_and_save_affiliate_info( $affiliate_id );
-                $affiliate_helper->ddwcaf_update_affiliate_withdrawal_methods( $affiliate_id, $_POST[ '_ddwcaf_withdrawal_methods' ] );
-                $affiliate_helper->ddwcaf_update_affiliate_default_withdrawal_method( $affiliate_id, $_POST[ '_ddwcaf_default_withdrawal_method' ] );
+                $affiliate_helper->ddwcaf_update_affiliate_withdrawal_methods( $affiliate_id, $_POST[ '_ddwcaf_withdrawal_methods' ] ?? [] );
+                $affiliate_helper->ddwcaf_update_affiliate_default_withdrawal_method( $affiliate_id, $_POST[ '_ddwcaf_default_withdrawal_method' ] ?? '' );
 
                 if ( ! $error ) {
                     $affiliate_helper->ddwcaf_prepare_and_save_affiliate_info( $affiliate_id, $affiliate_registration_fields );

@@ -253,6 +253,13 @@ if ( ! class_exists( 'DDWCAF_Affiliate_Helper' ) ) {
 		 * @return void
 		 */
 		public function ddwcaf_update_affiliate_withdrawal_methods( $user_id, $data ) {
+			// Callers pass raw $_POST: keep the structure, store plain text only.
+			$data = is_array( $data ) ? map_deep( wp_unslash( $data ), 'sanitize_text_field' ) : [];
+
+			if ( isset( $data[ 'paypal_email' ] ) ) {
+				$data[ 'paypal_email' ] = sanitize_email( $data[ 'paypal_email' ] );
+			}
+
 			update_user_meta( $user_id, '_ddwcaf_affiliate_withdrawal_methods', $data );
 		}
 
@@ -264,7 +271,7 @@ if ( ! class_exists( 'DDWCAF_Affiliate_Helper' ) ) {
 		 * @return void
 		 */
 		public function ddwcaf_update_affiliate_default_withdrawal_method( $user_id, $data ) {
-			update_user_meta( $user_id, '_ddwcaf_affiliate_default_withdrawal_method', $data );
+			update_user_meta( $user_id, '_ddwcaf_affiliate_default_withdrawal_method', is_scalar( $data ) ? sanitize_key( wp_unslash( $data ) ) : '' );
 		}
 
 		/**
@@ -317,14 +324,17 @@ if ( ! class_exists( 'DDWCAF_Affiliate_Helper' ) ) {
 		 * @return string Dashboard url, or home url if no dashboard page is set
 		 */
 		public function ddwcaf_get_affiliate_dashboard_url( $endpoint = '', $value = '' ) {
-			if ( is_account_page() ) {
+			$permalink = '';
+
+			if ( is_account_page() || 'my_account_page' === $this->ddwcaf_configuration[ 'default_affiliate_dashboard_page' ] ) {
 				$permalink = wc_get_page_permalink( 'myaccount' ) . $this->ddwcaf_configuration[ 'my_account_endpoint' ];
 			} elseif ( ! empty( $this->ddwcaf_configuration[ 'affiliate_dashboard_page_id' ] ) ) {
-				if ( 'custom_page' === $this->ddwcaf_configuration[ 'default_affiliate_dashboard_page' ] ) {
-					$permalink = get_permalink( $this->ddwcaf_configuration[ 'affiliate_dashboard_page_id' ] );
-				} elseif ( 'my_account_page' === $this->ddwcaf_configuration[ 'default_affiliate_dashboard_page' ] ) {
-					$permalink = wc_get_page_permalink( 'myaccount' ) . $this->ddwcaf_configuration[ 'my_account_endpoint' ];
-				}
+				$permalink = get_permalink( $this->ddwcaf_configuration[ 'affiliate_dashboard_page_id' ] );
+			}
+
+			// No dashboard page set, or it was deleted: fall back to the home page.
+			if ( ! $permalink ) {
+				$permalink = home_url( '/' );
 			}
 
 			$rewrite = wc_sanitize_endpoint_slug( apply_filters( 'ddwcaf_endpoint_rewrite', $endpoint ) );

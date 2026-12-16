@@ -91,11 +91,12 @@ if ( ! class_exists( 'DDWCAF_Front_Ajax_Functions' ) ) {
 		 */
 		public function ddwcaf_get_table_rows() {
 			$response = [];
-			if ( check_ajax_referer( 'ddwcaf-nonce', 'nonce', false ) ) {
+			$is_affiliate = is_user_logged_in() && ( new DDWCAF_Affiliate_Helper( $this->ddwcaf_configuration ) )->ddwcaf_is_user_affiliate();
+			if ( check_ajax_referer( 'ddwcaf-nonce', 'nonce', false ) && $is_affiliate ) {
 				if ( ! empty( $_POST['table'] ) && ! empty( $_POST['perform'] ) && ! empty( $_POST['current_page'] ) ) {
 					$table        = sanitize_text_field( wp_unslash( $_POST['table'] ) );
 					$perform      = sanitize_text_field( wp_unslash( $_POST['perform'] ) );
-					$current_page = sanitize_text_field( wp_unslash( $_POST['current_page'] ) );
+					$current_page = max( 1, absint( $_POST['current_page'] ) );
 					$user_id      = get_current_user_id();
 					$per_page     = 10;
 					$offset       = 1 === $current_page ? 0 : ( $current_page - 1 ) * $per_page;
@@ -103,7 +104,7 @@ if ( ! class_exists( 'DDWCAF_Front_Ajax_Functions' ) ) {
 
 					if ( 'commissions' === $table ) {
 						$commission_helper = new DDWCAF_Commission_Helper( $this->ddwcaf_configuration );
-						$args              = [ 'user_id' => $user_id, 'per_page' => $per_page, 'offset' => $offset ];
+						$args              = [ 'affiliate_id' => $user_id, 'per_page' => $per_page, 'offset' => $offset ];
 						$commissions       = $commission_helper->ddwcaf_get_commissions( $args );
 						ob_start();
 						$commission_helper->ddwcaf_render_commissions_table_rows( $commissions );
